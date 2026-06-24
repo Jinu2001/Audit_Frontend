@@ -33,8 +33,8 @@ export default function PromptLogViewer({ promptLogs }) {
           <div className="flex gap-sm border-b border-outline-variant/20 pb-sm mb-md overflow-x-auto">
             {[
               { id: 'system', label: 'System Instructions' },
-              { id: 'user', label: 'User Data Payload' },
-              { id: 'raw', label: 'Raw Gemini Response' }
+              { id: 'user', label: 'Structured Input Payload' },
+              { id: 'raw', label: 'Raw Model Output' }
             ].map(tab => (
               <button
                 key={tab.id}
@@ -55,8 +55,8 @@ export default function PromptLogViewer({ promptLogs }) {
 
           <div>
             {activeSubTab === 'system' && renderCodeContent(promptLogs.system_prompt)}
-            {activeSubTab === 'user' && renderCodeContent(promptLogs.user_prompt)}
-            {activeSubTab === 'raw' && renderCodeContent(promptLogs.raw_output)}
+            {activeSubTab === 'user' && renderCodeContent(JSON.stringify(promptLogs.structured_input, null, 2))}
+            {activeSubTab === 'raw' && renderCodeContent(promptLogs.raw_model_output)}
           </div>
         </div>
       </details>
