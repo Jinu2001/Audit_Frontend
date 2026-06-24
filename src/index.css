@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fcf9f8;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #4e008e 0%, #841cd8 100%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-gradient:active {
+  transform: scale(0.98);
+}
+
+.input-focus-ring:focus-within {
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #4e008e;
+}
+
+.glass-background {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 226, 225, 0.5);
+}
+
+.subtle-shadow {
+  box-shadow: 0px 8px 24px rgba(13, 13, 13, 0.06);
+}
+
+/* Animations */
+@keyframes progress-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-progress {
+  animation: progress-shimmer 1.5s infinite linear;
+}
+
+@keyframes fade-in-out {
+  0%, 100% { opacity: 0; transform: translateY(10px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-text-cycle {
+  animation: fade-in-out 3s infinite;
+}
+
+@keyframes scanner-scan {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(280px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-scan {
+  animation: scanner-scan 3.5s infinite ease-in-out;
+}
