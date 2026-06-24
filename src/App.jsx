@@ -36,7 +36,8 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('/api/audit', {
+      const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+      const response = await fetch(`${BASE_URL}/api/audit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
